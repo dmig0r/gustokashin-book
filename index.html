@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Официальный сайт книги М.С. Густокашина &quot;НЭП в раннем СССР&quot;</title>
+    <style>
+        /* Базовые стили в духе 2010-х годов */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e9eff2 url('https://www.transparenttextures.com/patterns/gplay.png'); /* Классическая текстура фона */
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        /* Главный контейнер (фиксированный по моде тех лет) */
+        .wrapper {
+            width: 1000px;
+            margin: 20px auto;
+            background: #ffffff;
+            border: 1px solid #b6c6cf;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+        }
+
+        /* Шапка сайта с академическим советским градиентом */
+        header {
+            background: #800000;
+            background: linear-gradient(to bottom, #990000 0%, #660000 100%);
+            color: #ffffff;
+            padding: 30px 20px;
+            border-bottom: 3px solid #d4af37; /* Золотая кайма */
+            text-shadow: 1px 1px 2px #000000;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            font-family: "Times New Roman", Times, serif;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-size: 16px;
+            color: #ffcccc;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Навигационная панель (Вкладки) */
+        nav {
+            background: #f0f0f0;
+            background: linear-gradient(to bottom, #f9f9f9 0%, #e3e3e3 100%);
+            border-bottom: 1px solid #cccccc;
+            padding: 0 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        nav ul li {
+            float: left;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            color: #444444;
+            text-decoration: none;
+            font-weight: bold;
+            border-right: 1px solid #cccccc;
+            font-size: 13px;
+        }
+
+        nav ul li a:hover {
+            background: #e0e0e0;
+            color: #000000;
+        }
+
+        nav ul li a.active {
+            background: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: -1px;
+            color: #990000;
+        }
+
+        /* Основная двухколоночная сетка на Flexbox (для адаптивности) */
+        .main-layout {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Левая колонка — Контент */
+        .content {
+            flex: 3;
+        }
+
+        /* Правая колонка — Сайдбар */
+        .sidebar {
+            flex: 1;
+            background: #f5f8fa;
+            border: 1px solid #d3e0e9;
+            border-radius: 4px;
+            padding: 15px;
+            align-self: flex-start;
+        }
+
+        /* Типографика контента */
+        h2 {
+            font-size: 20px;
+            color: #990000;
+            border-bottom: 2px solid #e3e3e3;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Классическая таблица оглавления */
+        .toc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        .toc-table th {
+            background: #e6e6e6;
+            color: #333;
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #cccccc;
+            font-weight: bold;
+        }
+
+        .toc-table td {
+            padding: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .toc-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Глянцевая кнопка заказа из 2012 года */
+        .btn-buy {
+            display: block;
+            text-align: center;
+            background: #ffaa00;
+            background: linear-gradient(to bottom, #ffcc00 0%, #ff9900 100%);
+            border: 1px solid #cc7a00;
+            color: #000000;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            text-shadow: 1px 1px 0px #fff6cc;
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(to bottom, #ffdd33 0%, #ffaa00 100%);
+            box-shadow: 0px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Информационные блоки в сайдбаре */
+        .sidebar-box {
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .sidebar-box h3 {
+            font-size: 14px;
+            margin: 0 0 10px 0;
+            color: #444;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 3px;
+        }
+
+        .author-photo {
+            background: #eee;
+            border: 1px solid #ccc;
+            padding: 5px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 50px; /* Заглушка вместо фото */
+        }
+
+        /* Блок отзывов внизу */
+        .reviews {
+            background: #f9f9f9;
+            border: 1px solid #e3e3e3;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+
+        .review-item {
+            border-bottom: 1px dotted #ccc;
+            padding: 10px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #444;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Подвал со счетчиком посещений */
+        footer {
+            background: #333333;
+            color: #aaaaaa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 3px solid #660000;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .counters {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fake-counter {
+            display: inline-block;
+            background: #000;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 2px 6px;
+            border: 1px solid #333;
+            font-size: 11px;
+        }
+
+        /* Медиа-запрос: превращаем фиксированный сайт в мобильный */
+        @media (max-width: 1024px) {
+            .wrapper {
+                width: 100%;
+                margin: 0;
+                border: none;
+                border-radius: 0;
+            }
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                align-self: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Шапка -->
+        <header>
+            <h1>НЭП: Новая экономическая политика в раннем СССР</h1>
+            <div class="subtitle">Научно-исследовательская монография об аппаратной борьбе, реформах и госкапитализме</div>
+        </header>
+
+        <!-- Меню в стиле старых табов -->
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Главная</a></li>
+                <li><a href="#toc">Оглавление</a></li>
+                <li><a href="#about-author">Об авторе</a></li>
+                <li><a href="#reviews">Рецензии</a></li>
+            </ul>
+        </nav>
+
+        <!-- Основной контент -->
+        <div class="main-layout">
+            
+            <!-- Левая часть: Статьи и описание -->
+            <div class="content">
+                <h2>О монографии</h2>
+                <p>Книга Михаила Сергеевича Густокашина посвящена комплексному политэкономическому анализу одного из самых дискуссионных периодов советской истории — Новой Экономической Политике (1921–1928 гг.). Автор отходит от привычных идеологических шаблонов и рассматривает НЭП как сложнейшую многофакторную систему государственных решений, компромиссов и математических неизбежностей.</p>
+                <p>В работе детально реконструируется логика партийных дискуссий между лидерами ЦК ВКП(б), анализируются скрытые механизмы внедрения твердой валюты (червонца) и дается глубокая оценка государственного капитализма как предтечи будущей индустриализации. Книга ориентирована на историков, экономистов и всех, кто интересуется теорией управления государством.</p>
+
+                <h2 id="toc">Краткое содержание книги</h2>
+                <table class="toc-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Раздел</th>
+                            <th>Наименование главы / Основная проблематика</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Глава I</b></td>
+                            <td><b>Кризис «военного коммунизма» и смена вех.</b> Политическая необходимость X съезда РКП(б). Переход от продразверстки к продналогу как тактический маневр.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Глава II</b></td>
+                            <td><b>Стабилизация системы: Червонец и Сокольников.</b> Политическая борьба вокруг финансовой реформы 1922-1924 гг. Создание внутренней «песочницы» свободного рынка под жестким контролем Госбанка.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Глава III</b></td>
+                            <td><b>Аппаратные игры: Бухарин против Троцкого.</b> Стенограммы дискуссий о «ножницах цен». Политический кризис 1923 года и формирование партийных коалиций.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Глава IV</b></td>
+                            <td><b>Критическая ошибка и SIGKILL курса.</b> Политико-экономические причины сворачивания НЭПа к 1928 году. Объективные лимиты госкапитализма в условиях изоляции.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Правая часть: Сайдбар (боковое меню покупки и инфо) -->
+            <div class="sidebar">
+                <!-- Глянцевая кнопка -->
+                <a href="#" class="btn-buy" onclick="alert('Переход на шлюз заказа Робокасса/QIWI...'); return false;">Заказать книгу почтой</a>
+
+                <div class="sidebar-box">
+                    <h3>Выходные данные</h3>
+                    <ul>
+                        <li><b>Издательство:</b> Наука и Алгоритмы</li>
+                        <li><b>Год издания:</b> 2014</li>
+                        <li><b>Страниц:</b> 448 стр.</li>
+                        <li><b>Тираж:</b> 1500 экз.</li>
+                        <li><b>ISBN:</b> 978-5-0000-0000-0</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-box" id="about-author">
+                    <h3>Об авторе</h3>
+                    <div class="author-photo">👨‍🏫</div>
+                    <p style="font-size:12px; text-align:left;"><b>М. С. Густокашин</b> — известный специалист в области системного анализа данных и теории сложных систем. Многолетний опыт работы с большими массивами структурной информации позволил автору применить строгий аналитический подход к изучению партийных архивов и экономических отчетов раннего СССР.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Отзывы читателей -->
+        <div class="reviews" id="reviews" style="margin: 0 20px 20px 20px;">
+            <h2>Отзывы и рецензии из научных журналов</h2>
+            <div class="review-item">
+                <span class="review-author">Журнал «Вопросы Политэкономии», №4, 2014 г.:</span>
+                <p style="font-style: italic; font-size: 13px;">«Густокашин предлагает поразительно свежий взгляд на партийные дискуссии 1920-х годов. Политическая борьба Сталина, Троцкого и Бухарина здесь выглядит не просто как схватка за власть, а как последовательный разбор уязвимостей в архитектуре советского госаппарата».</p>
+            </div>
+            <div class="review-item">
+                <span class="review-author">Профессор кафедры макроэкономики (из рецензии на автореферат):</span>
+                <p style="font-style: italic; font-size: 13px;">«Монография заслуживает высокой оценки за математическую строгость при описании феномена "ножниц цен". Автор буквально на пальцах доказывает, почему политический компромисс с крестьянством имел жесткий лимит эффективности».</p>
+            </div>
+        </div>
+
+        <!-- Футер с ретро-счетчиками -->
+        <footer>
+            <div>&copy; 2014–2026 Официальный сайт монографии М.С. Густокашина. Все права защищены.</div>
+            <div style="margin-top: 5px;">Разработка сайта: Студия «Веб-Аналитика и Партнеры»</div>
+            
+            <!-- Те самые счетчики из 2010-х -->
+            <div class="counters">
+                <div class="fake-counter">LiveInternet: 2401</div>
+                <div class="fake-counter">Rambler's Top100: #42</div>
+                <div class="fake-counter">Яндекс.Метрика</div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
